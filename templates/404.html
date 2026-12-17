@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}404 | URL Shortener{% endblock %}
+{% block content %}
+<h1>404: Link not found</h1>
+<p>Check the short code, or <a href="{{ url_for('home') }}">create a new link</a>.</p>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}History | URL Shortener{% endblock %}
+{% block content %}
+<h1>Shortened URLs</h1>
+{% for item in urls %}
+  {% set short = url_for('follow', short_code=item.short_code, _external=True) %}
+  <article class="card">
+    <a class="short" href="{{ short }}" target="_blank" rel="noopener">{{ short }}</a>
+    <p class="long">{{ item.original_url }}</p>
+    <p>Created {{ item.created_at }} UTC</p>
+    <div class="row">
+      <button type="button" data-copy="{{ short }}">Copy Short URL</button>
+      <a class="button" href="{{ item.original_url }}" target="_blank"
+         rel="noopener noreferrer">Open original URL</a>
+    </div>
+  </article>
+{% else %}
+  <p>No links yet. <a href="{{ url_for('home') }}">Shorten your first URL</a>.</p>
+{% endfor %}
+{% endblock %}

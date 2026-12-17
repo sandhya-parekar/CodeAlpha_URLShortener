@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>URL Shortener</h1>
+<p>Paste a long link and get a short one you can share.</p>
+
+<form id="shorten-form" novalidate>
+  <label for="url">Long URL</label>
+  <div class="row">
+    <input id="url" type="text" inputmode="url" autocomplete="off"
+           placeholder="https://example.com/a/very/long/link">
+    <button id="submit" type="submit">Shorten URL</button>
+  </div>
+</form>
+
+<p id="error" class="error" role="alert" hidden></p>
+
+<section id="result" class="card" aria-live="polite" hidden>
+  <p id="message" class="success"></p>
+  <a id="short-url" class="short" target="_blank" rel="noopener"></a>
+  <p id="original" class="long"></p>
+  <div class="row">
+    <button id="copy" type="button" data-copy="">Copy Short URL</button>
+    <a id="open" class="button" target="_blank" rel="noopener noreferrer">Open original URL</a>
+  </div>
+</section>
+{% endblock %}
